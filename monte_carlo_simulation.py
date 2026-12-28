@@ -12,6 +12,7 @@ For each iteration:
 - Hands are compared using the custom rules
 """
 
+import os
 import random
 from collections import defaultdict
 from datetime import datetime
@@ -378,6 +379,7 @@ def print_results(stats, num_iterations, player1_start, player2_start, excluded_
     
     filename = f"results/{filename_base}_{timestamp}.txt"
     
+    os.makedirs("results", exist_ok=True)
     with open(filename, 'w') as f:
         f.write(results_text)
         f.write("\n\n")
