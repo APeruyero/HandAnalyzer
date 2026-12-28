@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand Analyzer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hand Analyzer</h1>
+    <details>
+      <summary>Rules</summary>
+      <p>Each player has 5 cards and the board has 3. A player's best hand uses at most one board card.
+        Only a pair of Aces or better can win. If nobody has that, or the best hands are equal, it is a tie.
+        Any slot you leave empty is dealt at random in every simulated game.</p>
+    </details>
+  </header>
+
+  <main>
+    <section class="setup" aria-label="Cards">
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Number of players">
+          <button type="button" data-players="2">2 players</button>
+          <button type="button" data-players="3">3 players</button>
+        </div>
+        <button type="button" id="clear-all" class="quiet">Clear all</button>
+      </div>
+      <div class="columns">
+      <div id="zones"></div>
+      <div class="picker">
+        <p id="hint" role="status"></p>
+        <div id="deck"></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-label="Simulation">
+      <div class="toolbar">
+        <label>Games
+          <select id="iterations">
+            <option value="10000">10,000</option>
+            <option value="100000">100,000</option>
+            <option value="500000">500,000</option>
+            <option value="1000000" selected>1,000,000</option>
+            <option value="5000000">5,000,000</option>
+          </select>
+        </label>
+        <button type="button" id="run" class="primary">Run simulation</button>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="Simulation progress"></progress>
+      <p id="error" role="alert" hidden></p>
+      <div id="output"><p class="empty">Pick some cards, then run the simulation.</p></div>
+    </section>
+
+    <section class="history" aria-label="History" id="history" hidden>
+      <div class="toolbar">
+        <h2>History</h2>
+        <span class="empty">Click a run to bring back its cards and results.</span>
+        <button type="button" id="clear-history" class="quiet">Clear history</button>
+      </div>
+      <div id="runs"></div>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
