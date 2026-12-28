@@ -42,7 +42,8 @@ See `example_usage.py` for detailed examples.
 
 ## Web Version
 
-Open `web/index.html` in a browser. There is nothing to install and no server to start.
+Play it at https://aperuyero.github.io/HandAnalyzer/, or open `web/index.html` in a browser.
+There is nothing to install and no server to start. Pushing changes in `web/` to `main` updates the site.
 
 1. Choose 2 or 3 players.
 2. Click a row (a player, the board, or excluded cards), then click cards in the deck to fill it.
